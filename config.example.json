@@ -1,0 +1,12 @@
+{
+  "mockStatementEndpoint": "https://finance-demo.example.invalid/statements",
+  "demoTable": "demo-transactions",
+  "syntheticTransaction": {
+    "id": "demo-01",
+    "bookedOn": "2026-01-15",
+    "amountMinor": 1250,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic grocery purchase"
+  }
+}

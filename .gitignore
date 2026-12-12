@@ -1,0 +1,40 @@
+# Keep raw exports and local JSON configuration out of Git.
+*.json
+!config.example.json
+!workflows/backup.json
+!workflows/cash-and-manual.json
+!workflows/statement-sync.json
+!workflows/authorization-callback.json
+!workflows/bank-api-prototype.json
+!demo/personal-finance-demo.json
+!demo/transactions.json
+*.jsonl
+*.ndjson
+*.bak
+*.zip
+exports/
+private/
+data/
+
+# Local secrets, records, and instance data.
+.env
+.env.*
+.n8n/
+*.pem
+*.key
+*.p12
+*.pfx
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.db
+*.sqlite*
+*.log
+
+# Local Python and operating system artifacts.
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

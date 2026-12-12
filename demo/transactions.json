@@ -1,0 +1,106 @@
+[
+  {
+    "id": "demo-01",
+    "bookedOn": "2026-01-26",
+    "amountMinor": 250000,
+    "direction": "inflow",
+    "currency": "USD",
+    "description": "Synthetic payroll deposit"
+  },
+  {
+    "id": "demo-02",
+    "bookedOn": "2026-01-26",
+    "amountMinor": 95000,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic apartment rent"
+  },
+  {
+    "id": "demo-03",
+    "bookedOn": "2026-01-28",
+    "amountMinor": 6543,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic grocery shop"
+  },
+  {
+    "id": "demo-04",
+    "bookedOn": "2026-01-30",
+    "amountMinor": 2375,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic train ticket"
+  },
+  {
+    "id": "demo-05",
+    "bookedOn": "2026-01-31",
+    "amountMinor": 475,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic coffee purchase"
+  },
+  {
+    "id": "demo-06",
+    "bookedOn": "2026-02-01",
+    "amountMinor": 3020,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic grocery shop"
+  },
+  {
+    "id": "demo-07",
+    "bookedOn": "2026-02-02",
+    "amountMinor": 32103,
+    "direction": "inflow",
+    "currency": "USD",
+    "description": "Synthetic freelance invoice settlement"
+  },
+  {
+    "id": "demo-08",
+    "bookedOn": "2026-02-02",
+    "amountMinor": 8920,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic electricity bill"
+  },
+  {
+    "id": "demo-09",
+    "bookedOn": "2026-02-04",
+    "amountMinor": 1250,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic café lunch"
+  },
+  {
+    "id": "demo-10",
+    "bookedOn": "2026-02-07",
+    "amountMinor": 9502,
+    "direction": "inflow",
+    "currency": "USD",
+    "description": "Synthetic used desk resale"
+  },
+  {
+    "id": "demo-11",
+    "bookedOn": "2026-02-08",
+    "amountMinor": 1800,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic museum admission"
+  },
+  {
+    "id": "demo-12",
+    "bookedOn": "2026-02-09",
+    "amountMinor": 535,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic bus ticket"
+  },
+  {
+    "id": "demo-13",
+    "bookedOn": "2026-02-10",
+    "amountMinor": 6500,
+    "direction": "outflow",
+    "currency": "USD",
+    "description": "Synthetic internet bill"
+  }
+]

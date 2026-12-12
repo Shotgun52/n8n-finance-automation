@@ -1,0 +1,481 @@
+{
+  "name": "Cash and manual entries",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "918c020b-a563-5398-b6b6-9b5aa4746d84",
+      "name": "Receive Chat Event",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "b4dbb867-efc2-5ef8-bd30-9d23bc63e566",
+      "name": "Normalize Entry",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "81860101-6b50-552b-a4e5-1c2a40807494",
+      "name": "Store Entry",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "394fb9aa-c9f3-5d4c-a23e-f76540f23035",
+      "name": "Table Setup Helper",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "446f12a7-d330-5fd0-adea-3f8445adb712",
+      "name": "Check Normalized Entry",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1400,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ee2b61b7-8963-55c7-8d31-14d84b45df09",
+      "name": "Confirm Entry",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1960,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "3a53b482-f62a-518e-9594-c7f79c6fcdc9",
+      "name": "Route Chat Event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ee22c8eb-4806-5833-bcef-0a8f70547aa7",
+      "name": "Parse Callback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "6a3fe51b-8281-582b-8170-25dbc779ecae",
+      "name": "Look Up Entry",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "5d72b3f2-804a-52c7-839e-d1001d456cce",
+      "name": "Prepare Entry Update",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "0ae39e4d-0cf8-5e17-b1f3-cae93472a1d5",
+      "name": "Write Entry Update",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1400,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "cc448264-78af-5d80-a62f-9f4503bfe9dd",
+      "name": "Update Entry State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "f4a16e4c-ec9a-5277-8b11-f6eeb0bcaefc",
+      "name": "Acknowledge Callback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1960,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "db1dded9-4a52-542e-a6b6-49e0908511ec",
+      "name": "Confirm Callback",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2240,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "f5fa98b2-54e8-59e2-b278-0eeb8a7d1dbc",
+      "name": "Route Request",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "5f08ebb4-f75f-50b7-8b95-ddf299b57d59",
+      "name": "Read Report Rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "08e694ab-ca0b-5ccc-849d-fe705d22ae79",
+      "name": "Prepare Report Inputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        360
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "e811c313-114b-59f3-a070-be92d0a1f1b3",
+      "name": "Send Report",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        360
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "9a44342c-f1c9-5b7d-92ae-d5bf7441b061",
+      "name": "Request Report Processing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        360
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "f8dcd167-289e-5726-b2e9-b8f429faa901",
+      "name": "Request Entry Parsing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        840,
+        360
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "79080967-035d-5d0a-9356-8749a4817a00",
+      "name": "Scheduled Report",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        360
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Receive Chat Event": {
+      "main": [
+        [
+          {
+            "node": "Route Chat Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Entry": {
+      "main": [
+        [
+          {
+            "node": "Check Normalized Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Table Setup Helper": {
+      "main": [
+        []
+      ]
+    },
+    "Check Normalized Entry": {
+      "main": [
+        [
+          {
+            "node": "Store Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Entry": {
+      "main": [
+        [
+          {
+            "node": "Confirm Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Chat Event": {
+      "main": [
+        [
+          {
+            "node": "Route Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Callback": {
+      "main": [
+        [
+          {
+            "node": "Look Up Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look Up Entry": {
+      "main": [
+        [
+          {
+            "node": "Prepare Entry Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Entry Update": {
+      "main": [
+        [
+          {
+            "node": "Write Entry Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Entry Update": {
+      "main": [
+        [
+          {
+            "node": "Update Entry State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Entry State": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge Callback": {
+      "main": [
+        [
+          {
+            "node": "Confirm Callback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Request": {
+      "main": [
+        [
+          {
+            "node": "Read Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request Entry Parsing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Report Rows": {
+      "main": [
+        [
+          {
+            "node": "Prepare Report Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Report Inputs": {
+      "main": [
+        [
+          {
+            "node": "Request Report Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Report Processing": {
+      "main": [
+        [
+          {
+            "node": "Send Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Entry Parsing": {
+      "main": [
+        [
+          {
+            "node": "Normalize Entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Report": {
+      "main": [
+        [
+          {
+            "node": "Read Report Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}

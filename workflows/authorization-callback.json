@@ -1,0 +1,376 @@
+{
+  "name": "Authorization callback",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "705c062a-dbfa-500b-b9b2-5f0db84764f9",
+      "name": "Receive Authorization Callback",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "cedf981d-55e3-59b3-86ad-fb219dc30078",
+      "name": "Parse Callback Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "2c504e1e-ccbb-5f79-a326-4d59fba192ab",
+      "name": "Return Alternative Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2240,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "e8e5a2c2-3358-535c-b30e-b33eee9b6cc6",
+      "name": "Check Callback Input",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "56149e95-53b2-58c4-844e-b9c9156c7ddd",
+      "name": "Look Up Authorization State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "50919fdf-5979-5dfb-99f3-0bee7b6ec51f",
+      "name": "Check Authorization State",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1400,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "bda75ee0-7b48-5bc9-8190-891b0e4bc9a6",
+      "name": "Update Authorization State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "38ad763f-d8d8-56c9-96f6-9ddbb3c97da0",
+      "name": "Check Next Step",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1960,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "04474a8d-9cdf-52b8-8f84-6ea4a7d8c11f",
+      "name": "Prepare Request Token",
+      "type": "n8n-nodes-base.jwt",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "599f684a-9e92-5628-bf5c-92b40ea903d9",
+      "name": "Submit Authorization Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2520,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "52254aca-9eb2-50e2-b80f-12e6cb9dd574",
+      "name": "Process Authorization Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2800,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "26e0fcd1-0b91-57ad-a884-9103cdf06770",
+      "name": "Write Authorization State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3640,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "672df60a-08d6-5fe6-9531-5a15518da636",
+      "name": "Return Completion Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        3920,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "24429677-cebb-5d93-803c-24e0927c9f34",
+      "name": "Prepare State Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "29badb9e-a38f-52cf-a53c-5076ed29e4db",
+      "name": "Apply Cryptographic Transform",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        3080,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "4021a3cf-a2f3-5eb5-8625-52305379786b",
+      "name": "Prepare State Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3360,
+        0
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Receive Authorization Callback": {
+      "main": [
+        [
+          {
+            "node": "Parse Callback Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Callback Payload": {
+      "main": [
+        [
+          {
+            "node": "Check Callback Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Callback Input": {
+      "main": [
+        [
+          {
+            "node": "Look Up Authorization State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Alternative Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look Up Authorization State": {
+      "main": [
+        [
+          {
+            "node": "Prepare State Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Authorization State": {
+      "main": [
+        [
+          {
+            "node": "Update Authorization State",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Alternative Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Authorization State": {
+      "main": [
+        [
+          {
+            "node": "Check Next Step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Next Step": {
+      "main": [
+        [
+          {
+            "node": "Prepare Request Token",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Return Alternative Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Request Token": {
+      "main": [
+        [
+          {
+            "node": "Submit Authorization Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit Authorization Request": {
+      "main": [
+        [
+          {
+            "node": "Process Authorization Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Authorization Response": {
+      "main": [
+        [
+          {
+            "node": "Apply Cryptographic Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Authorization State": {
+      "main": [
+        [
+          {
+            "node": "Return Completion Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare State Check": {
+      "main": [
+        [
+          {
+            "node": "Check Authorization State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Cryptographic Transform": {
+      "main": [
+        [
+          {
+            "node": "Prepare State Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare State Fields": {
+      "main": [
+        [
+          {
+            "node": "Write Authorization State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}

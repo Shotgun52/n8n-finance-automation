@@ -1,0 +1,171 @@
+{
+  "name": "Bank API prototype",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "36aa8c0d-998f-5c6c-ba1b-467cac084607",
+      "name": "Manual API Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "38223cce-71f6-5251-8096-bb75430548e5",
+      "name": "Prepare Request Token",
+      "type": "n8n-nodes-base.jwt",
+      "typeVersion": 1,
+      "position": [
+        280,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ae9c2789-7438-5fcc-a8a9-1de1ea120079",
+      "name": "Request API Resource",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        560,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "e8268cfe-2a3a-5efd-9a43-f5144aa5cb5e",
+      "name": "Apply Cryptographic Transform",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        840,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "27a4af8e-02b4-50e0-9d3c-4b55e33e3e50",
+      "name": "Write API State",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "a7da2f79-78ac-5bd0-952b-4a88c7ded757",
+      "name": "Submit API Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "23debd44-390d-57db-a01c-a47021530dc7",
+      "name": "Detached Followup Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "e7b0f9c2-bcc3-5ff3-9274-6e433043c599",
+      "name": "Transform Followup Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        180
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Manual API Start": {
+      "main": [
+        [
+          {
+            "node": "Prepare Request Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Request Token": {
+      "main": [
+        [
+          {
+            "node": "Request API Resource",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request API Resource": {
+      "main": [
+        [
+          {
+            "node": "Apply Cryptographic Transform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply Cryptographic Transform": {
+      "main": [
+        [
+          {
+            "node": "Write API State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write API State": {
+      "main": [
+        [
+          {
+            "node": "Submit API Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Detached Followup Request": {
+      "main": [
+        [
+          {
+            "node": "Transform Followup Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}

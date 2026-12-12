@@ -1,0 +1,101 @@
+{
+  "name": "Synthetic Personal Finance Demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "00c07ec8-eb23-4336-80be-17462ff48a03",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const transactions = [\n  {\n    \"id\": \"demo-01\",\n    \"bookedOn\": \"2026-01-26\",\n    \"amountMinor\": 250000,\n    \"direction\": \"inflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic payroll deposit\"\n  },\n  {\n    \"id\": \"demo-02\",\n    \"bookedOn\": \"2026-01-26\",\n    \"amountMinor\": 95000,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic apartment rent\"\n  },\n  {\n    \"id\": \"demo-03\",\n    \"bookedOn\": \"2026-01-28\",\n    \"amountMinor\": 6543,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic grocery shop\"\n  },\n  {\n    \"id\": \"demo-04\",\n    \"bookedOn\": \"2026-01-30\",\n    \"amountMinor\": 2375,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic train ticket\"\n  },\n  {\n    \"id\": \"demo-05\",\n    \"bookedOn\": \"2026-01-31\",\n    \"amountMinor\": 475,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic coffee purchase\"\n  },\n  {\n    \"id\": \"demo-06\",\n    \"bookedOn\": \"2026-02-01\",\n    \"amountMinor\": 3020,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic grocery shop\"\n  },\n  {\n    \"id\": \"demo-07\",\n    \"bookedOn\": \"2026-02-02\",\n    \"amountMinor\": 32103,\n    \"direction\": \"inflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic freelance invoice settlement\"\n  },\n  {\n    \"id\": \"demo-08\",\n    \"bookedOn\": \"2026-02-02\",\n    \"amountMinor\": 8920,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic electricity bill\"\n  },\n  {\n    \"id\": \"demo-09\",\n    \"bookedOn\": \"2026-02-04\",\n    \"amountMinor\": 1250,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic café lunch\"\n  },\n  {\n    \"id\": \"demo-10\",\n    \"bookedOn\": \"2026-02-07\",\n    \"amountMinor\": 9502,\n    \"direction\": \"inflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic used desk resale\"\n  },\n  {\n    \"id\": \"demo-11\",\n    \"bookedOn\": \"2026-02-08\",\n    \"amountMinor\": 1800,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic museum admission\"\n  },\n  {\n    \"id\": \"demo-12\",\n    \"bookedOn\": \"2026-02-09\",\n    \"amountMinor\": 535,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic bus ticket\"\n  },\n  {\n    \"id\": \"demo-13\",\n    \"bookedOn\": \"2026-02-10\",\n    \"amountMinor\": 6500,\n    \"direction\": \"outflow\",\n    \"currency\": \"USD\",\n    \"description\": \"Synthetic internet bill\"\n  }\n];\n\nreturn [{ json: { transactions } }];"
+      },
+      "id": "b08bfa41-7eb1-4717-96f0-13ceed247aef",
+      "name": "Load Synthetic Transactions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function categorizeTransactions(transactions) {\n  if (!Array.isArray(transactions)) {\n    throw new TypeError('Expected an array of transactions');\n  }\n\n  const incomeRules = [\n    ['salary', ['payroll', 'salary']],\n    ['freelance', ['freelance', 'contractor']],\n  ];\n  const expenseRules = [\n    ['housing', ['rent', 'mortgage']],\n    ['groceries', ['grocery', 'groceries', 'supermarket']],\n    ['transport', ['bus', 'train', 'metro', 'fuel']],\n    ['utilities', ['electricity', 'water', 'internet']],\n    ['dining', ['cafe', 'coffee', 'restaurant']],\n  ];\n  const seenIds = new Set();\n\n  function isCalendarDate(value) {\n    if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || value.startsWith('0000')) {\n      return false;\n    }\n    const date = new Date(`${value}T00:00:00.000Z`);\n    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;\n  }\n\n  function classify(description, direction) {\n    const normalized = description.normalize('NFKD').replace(/\\p{M}/gu, '').toLowerCase();\n    const words = normalized.match(/[\\p{L}\\p{N}_]+/gu) ?? [];\n    const rules = direction === 'inflow' ? incomeRules : expenseRules;\n    for (const [category, keywords] of rules) {\n      const matchedRule = words.find((word) => keywords.includes(word));\n      if (matchedRule) {\n        return { category, matchedRule };\n      }\n    }\n    return { category: direction === 'inflow' ? 'other-income' : 'other-expense', matchedRule: null };\n  }\n\n  return Array.from(transactions, (transaction, index) => {\n    const row = `transactions[${index}]`;\n    if (!transaction || typeof transaction !== 'object' || Array.isArray(transaction)) {\n      throw new TypeError(`${row} must be an object`);\n    }\n    const { id, bookedOn, amountMinor, direction, currency, description } = transaction;\n    if (typeof id !== 'string' || !id.trim()) {\n      throw new TypeError(`${row}.id must be a non-empty string`);\n    }\n    const normalizedId = id.trim();\n    if (seenIds.has(normalizedId)) {\n      throw new TypeError(`${row}.id is duplicated`);\n    }\n    if (!isCalendarDate(bookedOn)) {\n      throw new TypeError(`${row}.bookedOn must be a valid YYYY-MM-DD date`);\n    }\n    if (!Number.isSafeInteger(amountMinor) || amountMinor <= 0) {\n      throw new TypeError(`${row}.amountMinor must be a positive safe integer`);\n    }\n    if (direction !== 'inflow' && direction !== 'outflow') {\n      throw new TypeError(`${row}.direction must be inflow or outflow`);\n    }\n    if (currency !== 'USD') {\n      throw new TypeError(`${row}.currency must be USD`);\n    }\n    if (typeof description !== 'string' || !description.trim()) {\n      throw new TypeError(`${row}.description must be a non-empty string`);\n    }\n\n    seenIds.add(normalizedId);\n    return {\n      id: normalizedId,\n      bookedOn,\n      amountMinor,\n      direction,\n      currency,\n      description: description.trim(),\n      ...classify(description, direction),\n    };\n  });\n}\n\nconst transactions = categorizeTransactions($input.first().json.transactions);\nreturn [{ json: { transactions } }];"
+      },
+      "id": "cc232893-d60d-4732-9dd7-78deb9ad5e56",
+      "name": "Categorize Transactions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function buildReports(categorizedTransactions) {\n  function newSummary() {\n    return {\n      transactionCount: 0,\n      incomeMinor: 0,\n      expenseMinor: 0,\n      savingsAllocationMinor: 0,\n      incomeByCategoryMinor: new Map(),\n      expenseByCategoryMinor: new Map(),\n    };\n  }\n\n  function getPeriod(periods, key) {\n    if (!periods.has(key)) {\n      periods.set(key, newSummary());\n    }\n    return periods.get(key);\n  }\n\n  function addMinor(current, amount) {\n    const total = current + amount;\n    if (!Number.isSafeInteger(total)) {\n      throw new RangeError('Report totals exceed the safe integer range');\n    }\n    return total;\n  }\n\n  function addTransaction(summary, transaction) {\n    const { amountMinor, direction, category, savingsAllocationMinor } = transaction;\n    summary.transactionCount += 1;\n\n    let categoryTotals;\n    if (direction === 'inflow') {\n      summary.incomeMinor = addMinor(summary.incomeMinor, amountMinor);\n      summary.savingsAllocationMinor = addMinor(summary.savingsAllocationMinor, savingsAllocationMinor);\n      categoryTotals = summary.incomeByCategoryMinor;\n    } else {\n      summary.expenseMinor = addMinor(summary.expenseMinor, amountMinor);\n      categoryTotals = summary.expenseByCategoryMinor;\n    }\n    categoryTotals.set(category, addMinor(categoryTotals.get(category) ?? 0, amountMinor));\n  }\n\n  function formatSummary(summary) {\n    const { incomeMinor, expenseMinor, savingsAllocationMinor } = summary;\n    const netMinor = incomeMinor - expenseMinor;\n    return {\n      transactionCount: summary.transactionCount,\n      incomeMinor,\n      expenseMinor,\n      netMinor,\n      savingsAllocationMinor,\n      remainingAfterSavingsMinor: netMinor - savingsAllocationMinor,\n      incomeByCategoryMinor: Object.fromEntries(summary.incomeByCategoryMinor),\n      expenseByCategoryMinor: Object.fromEntries(summary.expenseByCategoryMinor),\n    };\n  }\n\n  function weekStartingOn(bookedOn) {\n    const date = new Date(`${bookedOn}T00:00:00.000Z`);\n    const daysSinceMonday = (date.getUTCDay() + 6) % 7;\n    date.setUTCDate(date.getUTCDate() - daysSinceMonday);\n    return date.toISOString().slice(0, 10);\n  }\n\n  function savingsForIncome(amountMinor) {\n    // One fifth, rounded to the nearest cent without dividing a fractional amount.\n    const remainder = amountMinor % 5;\n    return (amountMinor - remainder) / 5 + Number(remainder >= 3);\n  }\n\n  const totals = newSummary();\n  const weeks = new Map();\n  const months = new Map();\n  const transactions = categorizedTransactions.map((transaction) => {\n    const { bookedOn, direction, amountMinor } = transaction;\n    const savingsAllocationMinor = direction === 'inflow' ? savingsForIncome(amountMinor) : 0;\n    const allocated = { ...transaction, savingsAllocationMinor };\n    addTransaction(totals, allocated);\n    addTransaction(getPeriod(weeks, weekStartingOn(bookedOn)), allocated);\n    addTransaction(getPeriod(months, bookedOn.slice(0, 7)), allocated);\n    return allocated;\n  });\n\n  return {\n    currency: 'USD',\n    savingsRatePercent: 20,\n    transactions,\n    totals: formatSummary(totals),\n    weeklyReports: [...weeks.keys()].sort().map((weekStarting) => ({\n      weekStarting,\n      ...formatSummary(weeks.get(weekStarting)),\n    })),\n    monthlyReports: [...months.keys()].sort().map((month) => ({\n      month,\n      ...formatSummary(months.get(month)),\n    })),\n  };\n}\n\nreturn [{ json: buildReports($input.first().json.transactions) }];"
+      },
+      "id": "a5602680-7454-484e-91de-b339bb76207f",
+      "name": "Generate Finance Reports",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Load Synthetic Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Synthetic Transactions": {
+      "main": [
+        [
+          {
+            "node": "Categorize Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorize Transactions": {
+      "main": [
+        [
+          {
+            "node": "Generate Finance Reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC"
+  },
+  "active": false
+}

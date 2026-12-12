@@ -1,0 +1,305 @@
+{
+  "name": "Statement synchronization",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ceb4fbfb-62c3-5905-9839-966af2741daf",
+      "name": "Manual Sync",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ea39ccde-9f7b-5a0e-a5d3-e4eb7e7a370c",
+      "name": "Read Source Context",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        280,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "95c15c2b-873b-5790-bba1-d36ec942b11b",
+      "name": "Fetch Statement",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        560,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "0241507b-c010-5b3e-b481-44a65736b46a",
+      "name": "Normalize Transactions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "af1ae1c4-3d62-5287-9dd9-d39994cd0613",
+      "name": "Check Existing Transaction",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "32c5c5fb-5615-5956-a0bc-038ae048c75f",
+      "name": "Request Category Classification",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "fc598cfe-1b2a-5dcf-b693-650fc877f869",
+      "name": "Process Category Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "487bdfcd-c2c1-57c3-9b83-b9b7d6aaefbb",
+      "name": "Write Transaction",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2240,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ea0a3ef0-9739-5d72-9fd0-79e6c59f0e2c",
+      "name": "Scheduled Sync",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "bd75ed64-9903-5d16-83e6-2e30ead2bfec",
+      "name": "Route Transaction",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1960,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "98aa25d1-c2e8-5d54-a989-38017ac46468",
+      "name": "Table Setup Helper",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        360
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "461aa1e2-3683-5be5-90a1-47cfc3f21408",
+      "name": "Check Secondary Route",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2240,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "e0de5881-0b57-5805-b309-a46ee1dd3be6",
+      "name": "Write Secondary Transaction",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2520,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "1c642eae-fddb-5785-a07a-ae539ca78d32",
+      "name": "Send Transaction Notification",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2800,
+        0
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Manual Sync": {
+      "main": [
+        [
+          {
+            "node": "Read Source Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Source Context": {
+      "main": [
+        [
+          {
+            "node": "Fetch Statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Statement": {
+      "main": [
+        [
+          {
+            "node": "Normalize Transactions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Transactions": {
+      "main": [
+        [
+          {
+            "node": "Check Existing Transaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Existing Transaction": {
+      "main": [
+        [
+          {
+            "node": "Request Category Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Category Classification": {
+      "main": [
+        [
+          {
+            "node": "Process Category Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Category Result": {
+      "main": [
+        [
+          {
+            "node": "Route Transaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Sync": {
+      "main": [
+        [
+          {
+            "node": "Read Source Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Transaction": {
+      "main": [
+        [
+          {
+            "node": "Write Transaction",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Secondary Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Secondary Route": {
+      "main": [
+        [
+          {
+            "node": "Write Secondary Transaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Secondary Transaction": {
+      "main": [
+        [
+          {
+            "node": "Send Transaction Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}

@@ -1,0 +1,159 @@
+{
+  "name": "Backup and notification",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7e3a151a-d824-5990-ab08-91af18189abf",
+      "name": "Scheduled Backup",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "ef3f466e-25ec-563d-8b87-0dc6ef69ed1c",
+      "name": "Manual Backup",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "56cd348a-39a7-52b3-bdb9-cbb347288182",
+      "name": "Build Snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "7d1e1fa5-c867-5b3a-8ec5-4db5a336b0b8",
+      "name": "Check Snapshot",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "646e3bab-c140-58a6-b034-802c1a0291d9",
+      "name": "Write Snapshot",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "dd72416f-81e0-5ffa-8152-729777c4b621",
+      "name": "Notify Backup",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1400,
+        0
+      ],
+      "disabled": true
+    },
+    {
+      "parameters": {},
+      "id": "5ce73fdf-3aa3-5304-a082-28713f2a8243",
+      "name": "Read Source Rows",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        280,
+        0
+      ],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Scheduled Backup": {
+      "main": [
+        [
+          {
+            "node": "Read Source Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Backup": {
+      "main": [
+        [
+          {
+            "node": "Read Source Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Check Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Write Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Notify Backup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Source Rows": {
+      "main": [
+        [
+          {
+            "node": "Build Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "active": false
+}
